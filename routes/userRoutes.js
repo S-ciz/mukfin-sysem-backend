@@ -30,7 +30,7 @@ userRouter.post("/users", async (req, res) => {
   try {
     const userData = req.body;
     let response = await UserControls.registerUser(userData);
-    res.status(201).json({
+    res.status(200).json({
       success: true,
       message: "successfully created new user",
       data: response,
