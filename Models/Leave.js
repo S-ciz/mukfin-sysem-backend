@@ -24,13 +24,9 @@ const LeaveSchema = new Schema({
     enum: LEAVE_TYPES,
     required: true,
   },
-  startDate: {
-    type: String,
-    required: true,
-  },
-  endDate: {
-    type: String,
-    required: true,
+  dates: {
+   type: [String],
+   required: true,
   },
   reason: {
     type: String,
