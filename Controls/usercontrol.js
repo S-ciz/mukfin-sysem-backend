@@ -1,12 +1,27 @@
 import { User } from "../Models/User.js";
+import bcrypt from "bcrypt";
 
 export default class UserControls {
   static async registerUser(userData) {
     try {
-      let newUser = new User(userData);
-      await newUser.save(); //attempt to save user
+      let { password } = userData;
 
-      return { success: true, data: newUser };
+      bcrypt.hash(
+        password,
+        parseInt(process.env.SALT_ROUNDS),
+        async (err, hash) => {
+          if (err) {
+            console.error(err);
+          } else {
+            userData.password = hash;
+
+            let newUser = new User(userData);
+            await newUser.save(); //attempt to save user
+          }
+        },
+      );
+
+      return { success: true, data: userData };
     } catch (error) {
       throw new Error(
         JSON.stringify({
@@ -35,7 +50,8 @@ export default class UserControls {
 
   static async loginUser(email, password) {
     try {
-      let potentialUser = await User.find({ email: email, password: password }); // returns []
+      let potentialUser = await User.find({ email: email }); // returns []
+
       if (potentialUser.length == 0) {
         throw new Error(
           JSON.stringify({
@@ -44,12 +60,19 @@ export default class UserControls {
             message: "user does not exist",
           }),
         );
-      }
-      return {
-        successs: true,
-        data: potentialUser,
-        message: "user found successfully",
-      };
+      } 
+        let hash = potentialUser[0].password;
+       
+        let result = await bcrypt.compare(password, hash)
+
+        if(!result)
+        {
+          return {success: false, data: null, message: "Incorrect password"}
+        }
+
+        return {success: true, data: potentialUser, message: "User found successfuly" }
+       
+      
     } catch (error) {
       throw new Error(
         JSON.stringify({

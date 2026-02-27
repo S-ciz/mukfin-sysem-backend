@@ -8,6 +8,7 @@ import userRouter from "./routes/userRoutes.js";
 import attendanceRouter from "./routes/attendanceRoute.js";
 import LeaveRouter from "./routes/leaveRoutes.js";
 
+
 //connect to database
 connectDatabase();
 
