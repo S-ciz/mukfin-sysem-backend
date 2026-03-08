@@ -32,6 +32,13 @@ const UserSchema = new Schema({
     default: "operations",
     required: true,
   },
+
+  outstanding_annual: {
+    type: Number,
+    default: 15,
+    required: false
+  }
 });
 
 export const User = model("users", UserSchema);
+  

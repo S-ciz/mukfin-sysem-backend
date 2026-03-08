@@ -40,6 +40,22 @@ userRouter.post("/users", async (req, res) => {
   }
 });
 
+// patch /update user annual leave
+userRouter.patch("/users/:id/:leaves", async (req, res) => {
+  try {
+    const  {id, leaves} = req.params;
+
+    const response = await UserControls.updateUserAnnualLeave(id, leaves);
+    res.status(200).json({
+      success: true,
+      message: "successfully updated user's annual leave",
+      data: response,
+    });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
+  }
+});
+
 //login a user
 
 userRouter.post("/loginUser", async (req, res) => {

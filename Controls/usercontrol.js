@@ -120,4 +120,23 @@ export default class UserControls {
       );
     }
   }
+
+  static async updateUserAnnualLeave(user_id, newAnnual) 
+  {
+     try {
+  
+          let request = await User.findById(user_id); //returns object
+          if (!request) {
+            throw new Error(`Request with id ${user_id} not found !`);
+          }
+          //update content
+          request["outstanding_annual"] = newAnnual;
+         
+          let save = await request.save();
+          return { success: true, data: save };
+        } catch (err) {
+          throw new Error(err.message);
+        }
+      }
+ 
 }
