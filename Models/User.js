@@ -37,6 +37,11 @@ const UserSchema = new Schema({
     type: Number,
     default: 15,
     required: false
+  }, 
+  lastUpdated: {
+    type: String,
+    default: "2026-2", // year-month ---- in march index 2
+    required: false
   }
 });
 

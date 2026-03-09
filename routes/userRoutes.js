@@ -43,7 +43,7 @@ userRouter.post("/users", async (req, res) => {
 // patch /update user annual leave
 userRouter.patch("/users/:id/:leaves", async (req, res) => {
   try {
-    const  {id, leaves} = req.params;
+    const { id, leaves } = req.params;
 
     const response = await UserControls.updateUserAnnualLeave(id, leaves);
     res.status(200).json({
@@ -56,12 +56,27 @@ userRouter.patch("/users/:id/:leaves", async (req, res) => {
   }
 });
 
-//login a user
+// patch /update user lastUpdate leave
+userRouter.patch("/lastUpdate/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
 
+    const response = await UserControls.lastUpdated(id);
+    res.status(200).json({
+      success: true,
+      message: "successfully updated user's lastUpdate",
+      data: response,
+    });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
+  }
+});
+
+//login a user
 userRouter.post("/loginUser", async (req, res) => {
   try {
     const { email, password } = req.body;
-  
+
     let result = await UserControls.loginUser(email, password);
 
     res.status(200).json(result);

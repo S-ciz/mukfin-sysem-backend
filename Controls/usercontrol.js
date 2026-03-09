@@ -60,19 +60,20 @@ export default class UserControls {
             message: "user does not exist",
           }),
         );
-      } 
-        let hash = potentialUser[0].password;
-       
-        let result = await bcrypt.compare(password, hash)
+      }
+      let hash = potentialUser[0].password;
 
-        if(!result)
-        {
-          return {success: false, data: null, message: "Incorrect password"}
-        }
+      let result = await bcrypt.compare(password, hash);
 
-        return {success: true, data: potentialUser, message: "User found successfuly" }
-       
-      
+      if (!result) {
+        return { success: false, data: null, message: "Incorrect password" };
+      }
+
+      return {
+        success: true,
+        data: potentialUser,
+        message: "User found successfuly",
+      };
     } catch (error) {
       throw new Error(
         JSON.stringify({
@@ -121,22 +122,41 @@ export default class UserControls {
     }
   }
 
-  static async updateUserAnnualLeave(user_id, newAnnual) 
-  {
-     try {
-  
-          let request = await User.findById(user_id); //returns object
-          if (!request) {
-            throw new Error(`Request with id ${user_id} not found !`);
-          }
-          //update content
-          request["outstanding_annual"] = newAnnual;
-         
-          let save = await request.save();
-          return { success: true, data: save };
-        } catch (err) {
-          throw new Error(err.message);
-        }
+  static async updateUserAnnualLeave(user_id, newAnnual) {
+    try {
+      let request = await User.findById(user_id); //returns object
+      if (!request) {
+        throw new Error(`Request with id ${user_id} not found !`);
       }
- 
+      //update content
+      request["outstanding_annual"] = newAnnual;
+
+      let save = await request.save();
+      return { success: true, data: save };
+    } catch (err) {
+      throw new Error(err.message);
+    }
+  }
+
+
+  static async lastUpdated(user_id) {
+    try {
+      let request = await User.findById(user_id); //returns object
+      if (!request) {
+        throw new Error(`User with id ${user_id} not found !`);
+      }
+      //update content
+      let now = new Date();
+      let currMonth = now.getMonth();
+      let currYear = now.getFullYear();
+      let updateKey = `${currYear}-${currMonth}`;
+      request["lastUpdated"] = updateKey;
+
+      let save = await request.save();
+
+      return { success: true, data: save };
+    } catch (err) {
+      throw new Error(err.message);
+    }
+  }
 }
