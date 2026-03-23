@@ -6,6 +6,14 @@ const UserSchema = new Schema({
     type: String,
     required: true,
   },
+  status: {
+     type: String,
+     default: false
+  },
+  avatar:{
+  type: String,
+   required: false
+  },
   surname: {
     type: String,
     required: true,

@@ -7,7 +7,10 @@ import "colors";
 import userRouter from "./routes/userRoutes.js";
 import attendanceRouter from "./routes/attendanceRoute.js";
 import LeaveRouter from "./routes/leaveRoutes.js";
+import chatRouter from "./routes/chatRoute.js";
+import dns from "node:dns/promises"
 
+dns.setServers(["8.8.8.8", "8.8.4.4"])
 
 //connect to database
 connectDatabase();
@@ -25,6 +28,7 @@ app.use(express.json()); //body parser
 app.use("/mukfin/api", userRouter);
 app.use("/mukfin/api", attendanceRouter);
 app.use("/mukfin/api", LeaveRouter)
+app.use("/mukfin/api", chatRouter)
 
 //try to connect it heres
 app.listen(PORT, () => {
